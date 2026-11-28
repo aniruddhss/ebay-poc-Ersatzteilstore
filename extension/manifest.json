@@ -1,0 +1,67 @@
+{
+  "manifest_version": 3,
+  "name": "eBay Store Scraper",
+  "version": "1.0.0",
+  "description": "Scrape eBay store product listings, full galleries, and images locally into IndexedDB and Chrome Downloads.",
+  "permissions": [
+    "tabs",
+    "storage",
+    "downloads",
+    "scripting",
+    "alarms",
+    "sidePanel"
+  ],
+  "host_permissions": [
+    "https://*.ebay.de/*",
+    "https://*.ebay.com/*",
+    "https://*.ebay.co.uk/*",
+    "https://*.ebay.fr/*",
+    "https://*.ebay.it/*",
+    "https://*.ebay.es/*",
+    "https://*.ebay.at/*",
+    "https://*.ebay.ch/*",
+    "https://i.ebayimg.com/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "eBay Store Scraper",
+    "default_popup": "src/ui/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "src/ui/library.html"
+  },
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.ebay.de/*",
+        "https://*.ebay.com/*",
+        "https://*.ebay.co.uk/*",
+        "https://*.ebay.fr/*",
+        "https://*.ebay.it/*",
+        "https://*.ebay.es/*",
+        "https://*.ebay.at/*",
+        "https://*.ebay.ch/*"
+      ],
+      "js": [
+        "src/shared/constants.js",
+        "src/shared/url-utils.js",
+        "src/content/extractor.js",
+        "src/content/content-script.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

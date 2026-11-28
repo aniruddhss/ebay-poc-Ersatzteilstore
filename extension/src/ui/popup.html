@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>eBay Store Scraper</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="popup-body">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+          <path d="M3 6h18"/>
+          <path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="brand-title">eBay Store Scraper</h1>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="icon-btn" id="openSidePanelBtn" title="Pin open in Side Panel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="18" height="18" x="3" y="3" rx="2"/>
+          <path d="M15 3v18"/>
+        </svg>
+        Side Panel
+      </button>
+      <button type="button" class="icon-btn" id="openLibraryTabBtn" title="Open Full-Page Product Library">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 3h6v6"/>
+          <path d="M10 14 21 3"/>
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+        </svg>
+        Expand
+      </button>
+    </div>
+  </header>
+
+  <nav class="nav-strip" aria-label="Primary sections">
+    <div class="segmented">
+      <button type="button" class="tab-btn active" data-tab="scraper">Scraper</button>
+      <button type="button" class="tab-btn" data-tab="library">
+        Product Library
+        <span class="tab-pill" id="popupLibCountPill">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="popup-scroll">
+    <main id="tab-scraper">
+      <section class="card">
+        <div class="card-header">
+          <span class="card-title">Active Tab</span>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span id="storeStatusBadge" class="badge badge-warn">Checking...</span>
+            <button type="button" class="icon-btn" id="recheckTabBtn" title="Re-check active tab" style="height:22px;padding:0 6px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
+                <path d="M21 3v5h-5"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="store-detect-main">
+          <div style="min-width:0;width:100%;">
+            <div class="store-detect-name" id="detectedStoreName">—</div>
+            <div class="store-detect-url" id="detectedUrl" title="">—</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <button type="button" id="startScrapeBtn" class="btn-primary" disabled>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="6 3 20 12 6 21 6 3"/>
+          </svg>
+          SCRAPE THIS STORE
+        </button>
+
+        <label class="toggle-row" for="downloadImagesToggle">
+          <span>
+            <span class="toggle-label">Download images to disk</span>
+            <span class="toggle-hint">Save to Downloads folder (turn off for link-only / Google Sheets export)</span>
+          </span>
+          <span class="switch">
+            <input type="checkbox" id="downloadImagesToggle" />
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <label class="toggle-row" for="fullGalleryToggle">
+          <span>
+            <span class="toggle-label">Full gallery discovery</span>
+            <span class="toggle-hint">Visit product pages for all photo URLs &amp; item specifications</span>
+          </span>
+          <span class="switch">
+            <input type="checkbox" id="fullGalleryToggle" checked />
+            <span class="slider"></span>
+          </span>
+        </label>
+
+        <details class="advanced-details">
+          <summary>
+            <span>Crawl settings</span>
+            <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </summary>
+          <div class="options-grid">
+            <label class="option-item">
+              <span>Delay between requests (ms)</span>
+              <input type="number" id="delayMsInput" min="300" max="10000" step="100" value="1200" />
+            </label>
+            <label class="option-item">
+              <span>Max products (0 = all)</span>
+              <input type="number" id="maxProductsInput" min="0" max="100000" step="1" value="0" />
+            </label>
+          </div>
+        </details>
+
+        <div class="controls-row">
+          <button type="button" id="pauseBtn" class="btn-sec" disabled>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>
+            </svg>
+            Pause
+          </button>
+          <button type="button" id="resumeBtn" class="btn-sec" disabled>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="6 3 20 12 6 21 6 3"/>
+            </svg>
+            Resume
+          </button>
+          <button type="button" id="stopBtn" class="btn-sec btn-danger-outline" disabled>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="5" width="14" height="14" rx="2"/>
+            </svg>
+            Stop
+          </button>
+        </div>
+      </section>
+
+      <section class="card" id="progressCard">
+        <div class="card-header">
+          <span class="card-title">Scrape Progress</span>
+          <span id="jobStatusBadge" class="badge badge-neutral">Idle</span>
+        </div>
+
+        <div class="phase-track" title="1: Listings  2: Galleries  3: Downloads">
+          <div class="phase-step" id="phaseStep1"></div>
+          <div class="phase-step" id="phaseStep2"></div>
+          <div class="phase-step" id="phaseStep3"></div>
+        </div>
+
+        <div class="kv-row">
+          <span class="kv-label">Store</span>
+          <span class="kv-value" id="progStore">—</span>
+        </div>
+        <div class="kv-row">
+          <span class="kv-label">Current Page</span>
+          <span class="kv-value" id="progPageUrl" title="">—</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box"><div class="stat-num" id="progPages">0</div><div class="stat-lbl">Pages</div></div>
+          <div class="stat-box"><div class="stat-num" id="progDiscovered">0</div><div class="stat-lbl">Discovered</div></div>
+          <div class="stat-box"><div class="stat-num" id="progSaved">0</div><div class="stat-lbl">Saved</div></div>
+          <div class="stat-box"><div class="stat-num" id="progImgOk">0</div><div class="stat-lbl">Images OK</div></div>
+          <div class="stat-box"><div class="stat-num" id="progImgFail">0</div><div class="stat-lbl">Img Failed</div></div>
+          <div class="stat-box"><div class="stat-num" id="progProdFail">0</div><div class="stat-lbl">Prod Errors</div></div>
+        </div>
+
+        <div class="activity-box" id="progActivity">Open an eBay store tab and click Scrape This Store.</div>
+
+        <div id="progErrorBox" class="error-box hidden">
+          <div id="progErrorMsg" style="font-weight:600;"></div>
+          <ul id="progErrorList" class="error-log-list"></ul>
+        </div>
+      </section>
+    </main>
+
+    <main id="tab-library" class="hidden">
+      <div id="popupLibraryMount"></div>
+    </main>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "ebay-store-scraper-extension",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Local Chrome Extension (MV3) for scraping eBay store listings, galleries, and images into IndexedDB and Chrome Downloads.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "test:e2e": "node tests/e2e-extension-mock.mjs",
+    "build:zip": "tar.exe -a -c -f ebay-store-scraper-extension.zip -C extension ."
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.1",
+    "playwright-core": "^1.65.1"
+  }
+}

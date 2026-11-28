@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>eBay Store Scraper — Product Library</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="full-body">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+          <path d="M3 6h18"/>
+          <path d="M16 10a4 4 0 0 1-8 0"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="brand-title">eBay Store Scraper</h1>
+        <div class="brand-subtitle">Local Product Library</div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="icon-btn" id="sideScrapeBtn" title="Scrape active eBay Store tab">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="6 3 20 12 6 21 6 3"/>
+        </svg>
+        Scrape Active Tab
+      </button>
+      <button type="button" class="icon-btn" id="refreshBtn" title="Refresh library">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
+          <path d="M21 3v5h-5"/>
+        </svg>
+        Refresh
+      </button>
+    </div>
+  </header>
+
+  <div class="full-container">
+    <section id="liveJobBanner" class="card hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+        <div style="min-width:0;flex:1;">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong id="bannerStore" style="font-size:13.5px;">—</strong>
+            <span id="bannerStatus" class="badge badge-info">Idle</span>
+          </div>
+          <div id="bannerActivity" style="font-size:12px;color:var(--text-secondary);margin-top:4px;"></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div style="font-size:12px;font-variant-numeric:tabular-nums;color:var(--text-secondary);" id="bannerCounts"></div>
+          <div style="display:flex;gap:6px;" id="bannerControls">
+            <button type="button" class="btn-sec hidden" id="bannerPauseBtn" style="height:28px;">Pause</button>
+            <button type="button" class="btn-sec hidden" id="bannerResumeBtn" style="height:28px;">Resume</button>
+            <button type="button" class="btn-sec btn-danger-outline hidden" id="bannerStopBtn" style="height:28px;">Stop</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="fullLibraryMount"></div>
+  </div>
+
+  <script type="module" src="library.js"></script>
+</body>
+</html>
